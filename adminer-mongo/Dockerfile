@@ -1,4 +1,4 @@
-FROM alpine:3.24
+FROM alpine:edge
 
 LABEL maintainer="Milan Sulc <sulcmil@gmail.com>"
 
@@ -9,7 +9,7 @@ ENV PORT=80
 ENV WORKERS=8
 ENV PHP_CLI_SERVER_WORKERS=${WORKERS}
 
-RUN echo '@community https://dl-cdn.alpinelinux.org/alpine/v3.24/community' >> /etc/apk/repositories && \
+RUN echo '@community https://dl-cdn.alpinelinux.org/alpine/edge/community' >> /etc/apk/repositories && \
     apk update && \
     apk upgrade && \
     apk add \
@@ -17,11 +17,11 @@ RUN echo '@community https://dl-cdn.alpinelinux.org/alpine/v3.24/community' >> /
         wget \
         unzip \
         ca-certificates \
-        php84@community \
-        php84-session@community \
-        php84-pecl-mongodb@community \
+        php85@community \
+        php85-session@community \
+        php85-pecl-mongodb@community \
         tini && \
-    ln -s /usr/bin/php84 /usr/bin/php && \
+    ln -sf /usr/bin/php85 /usr/bin/php && \
     wget https://github.com/vrana/adminer/releases/download/v$ADMINER_VERSION/adminer-$ADMINER_VERSION.php -O /srv/index.php && \
     wget https://github.com/vrana/adminer/releases/download/v$ADMINER_VERSION/adminer-$ADMINER_VERSION.zip -O /tmp/adminer-$ADMINER_VERSION.zip && \
     unzip /tmp/adminer-$ADMINER_VERSION.zip -d /tmp && \

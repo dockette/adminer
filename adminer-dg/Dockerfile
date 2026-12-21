@@ -1,4 +1,4 @@
-FROM alpine:3.24
+FROM alpine:edge
 
 LABEL maintainer="Milan Sulc <sulcmil@gmail.com>"
 
@@ -9,21 +9,20 @@ ENV PORT=80
 ENV WORKERS=8
 ENV PHP_CLI_SERVER_WORKERS=${WORKERS}
 
-RUN echo '@community https://dl-cdn.alpinelinux.org/alpine/v3.24/community' >> /etc/apk/repositories && \
+RUN echo '@community https://dl-cdn.alpinelinux.org/alpine/edge/community' >> /etc/apk/repositories && \
     apk update && \
     apk upgrade && \
     apk add \
         bash \
         wget \
         ca-certificates \
-        php84@community \
-        php84-session@community \
-        php84-mysqli@community \
-        php84-pgsql@community \
-        php84-json@community \
-        php84-pecl-mongodb@community \
+        php85@community \
+        php85-session@community \
+        php85-mysqli@community \
+        php85-pgsql@community \
+        php85-pecl-mongodb@community \
         tini && \
-    ln -s /usr/bin/php84 /usr/bin/php && \
+    ln -sf /usr/bin/php85 /usr/bin/php && \
     wget https://github.com/dg/adminer-custom/archive/v$ADMINER_DG_VERION.tar.gz -O /srv/adminer.tgz && \
     tar zxvf /srv/adminer.tgz --strip-components=1 -C /srv && \
     rm /srv/adminer.tgz && \

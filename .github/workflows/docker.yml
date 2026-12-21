@@ -106,8 +106,12 @@ jobs:
           load: true
 
       - name: Test PHP version
+        env:
+          PHP_MIN_VERSION: ${{ steps.version.outputs.PHP_MIN_VERSION }}
         run: |
           docker run --rm dockette/adminer:${{ matrix.tag }}-test php --version
+          docker run --rm -e PHP_MIN_VERSION dockette/adminer:${{ matrix.tag }}-test \
+            php -r 'echo PHP_VERSION, " >= ", getenv("PHP_MIN_VERSION"), PHP_EOL; exit(version_compare(PHP_VERSION, getenv("PHP_MIN_VERSION"), ">=") ? 0 : 1);'
 
       - name: Test HTTP server
         run: |

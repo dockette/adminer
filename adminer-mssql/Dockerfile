@@ -22,9 +22,9 @@ RUN apt-get update && \
         g++ \
         unzip \
         ca-certificates \
-        php8.4 \
-        php8.4-dev \
-        php8.4-xml \
+        php8.5 \
+        php8.5-dev \
+        php8.5-xml \
         php-pear \
         tini && \
     wget https://github.com/vrana/adminer/releases/download/v$ADMINER_VERSION/adminer-$ADMINER_VERSION.php -O /srv/index.php && \
@@ -40,14 +40,14 @@ RUN curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor
     apt-get update && \
     ACCEPT_EULA=Y apt-get install -y msodbcsql18 unixodbc-dev && \
     pecl install sqlsrv pdo_sqlsrv && \
-    echo "extension=sqlsrv.so" > /etc/php/8.4/cli/conf.d/20-sqlsrv.ini && \
-    echo "extension=pdo_sqlsrv.so" > /etc/php/8.4/cli/conf.d/30-pdo_sqlsrv.ini && \
+    echo "extension=sqlsrv.so" > /etc/php/8.5/cli/conf.d/20-sqlsrv.ini && \
+    echo "extension=pdo_sqlsrv.so" > /etc/php/8.5/cli/conf.d/30-pdo_sqlsrv.ini && \
     sed -i 's/^\[ODBC Driver 18 for SQL Server\]$/&\nEncrypt=Optional/' /etc/odbcinst.ini
 
 # CLEAN UP #####################################################################
 RUN apt-get clean -y && \
     apt-get autoclean -y && \
-    apt-get remove -y wget make autoconf g++ php8.4-dev php-pear unixodbc-dev && \
+    apt-get remove -y wget make autoconf g++ php8.5-dev php-pear unixodbc-dev && \
     apt-get autoremove -y && \
     rm -rf /var/lib/apt/lists/* /var/lib/log/* /tmp/* /var/tmp/* && \
     mkdir -p /srv/adminer-plugins

@@ -24,9 +24,9 @@ RUN apt-get update && \
         unzip \
         libaio1 \
         ca-certificates \
-        php8.4 \
-        php8.4-dev \
-        php8.4-xml \
+        php8.5 \
+        php8.5-dev \
+        php8.5-xml \
         php-pear \
         tini && \
     wget https://github.com/vrana/adminer/releases/download/v$ADMINER_VERSION/adminer-$ADMINER_VERSION.php -O /srv/index.php && \
@@ -44,7 +44,7 @@ RUN wget https://github.com/f00b4r/oracle-instantclient/raw/master/instantclient
     ln -s /usr/local/instantclient_12_1 /usr/local/instantclient && \
     ln -s /usr/local/instantclient/libclntsh.so.12.1 /usr/local/instantclient/libclntsh.so && \
     echo 'instantclient,/usr/local/instantclient' | pecl install oci8 && \
-    echo "extension=oci8.so" > /etc/php/8.4/cli/conf.d/00-oci8.ini
+    echo "extension=oci8.so" > /etc/php/8.5/cli/conf.d/00-oci8.ini
 
 # CLEAN UP #####################################################################
 RUN apt-get clean -y && \

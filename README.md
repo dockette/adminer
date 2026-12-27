@@ -197,13 +197,13 @@ is not found, the container lists all available themes.
 
 | Version | Release |
 |---------|---------|
-| `dockette/adminer:6.3.3-YYYY.MM.DD` | release `YYYY.MM.DD` |
-| `dockette/adminer:6.3.3` | latest release |
+| `dockette/adminer:6.3.4-YYYY.MM.DD` | release `YYYY.MM.DD` |
+| `dockette/adminer:6.3.4` | latest release |
 | `dockette/adminer:YYYY.MM.DD` | release `YYYY.MM.DD` |
 | `dockette/adminer:latest` | latest build of `master` (same as `full`) |
 | `dockette/adminer:<variant>` | latest build of `master` for the variant, see [Images](#images) |
 
-All versions build on Adminer `6.3.3`, pinned by `ADMINER_VERSION` in `VERSION`. Releases are
+All versions build on Adminer `6.3.4`, pinned by `ADMINER_VERSION` in `VERSION`. Releases are
 listed on [GitHub](https://github.com/dockette/adminer/releases).
 
 ## Development

@@ -2,7 +2,7 @@ FROM alpine:edge
 
 LABEL maintainer="Milan Sulc <sulcmil@gmail.com>"
 
-ARG ADMINER_VERSION=6.3.3
+ARG ADMINER_VERSION=6.3.4
 ENV MEMORY=256M
 ENV UPLOAD=2048M
 ENV PORT=80
